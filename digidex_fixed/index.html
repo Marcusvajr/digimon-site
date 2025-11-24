@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DigiDex</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="bg-light">
+    <header class="bg-primary text-white p-3 mb-4">
+      <div class="container">
+        <h1 class="h3">DigiDex</h1>
+      </div>
+    </header>
+
+    <main class="container mb-5">
+      <!-- 🔍 BUSCA -->
+      <section class="mb-3">
+        <input
+          id="search"
+          type="text"
+          class="form-control"
+          placeholder="Buscar Digimon..."
+        />
+      </section>
+
+      <!-- FILTROS -->
+      <section class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Filtro por Nível</label>
+          <select id="filter" class="form-select">
+            <option value="">Todos</option>
+            <option value="Fresh">Fresh</option>
+            <option value="In Training">In Training</option>
+            <option value="Rookie">Rookie</option>
+            <option value="Champion">Champion</option>
+            <option value="Ultimate">Ultimate</option>
+            <option value="Mega">Mega</option>
+            <option value="Armor">Armor</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Itens por página</label>
+          <select id="limit" class="form-select">
+            <option value="8">8</option>
+            <option value="12">12</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Contagem -->
+      <section class="mb-3 text-muted">
+        <span id="count"></span>
+      </section>
+
+      <!-- LISTA -->
+      <section id="cards" class="row g-3"></section>
+
+      <!-- NENHUM DIGIMON -->
+      <section id="empty" class="text-center text-muted mt-4 d-none">
+        <h3>Nenhum digimon encontrado</h3>
+      </section>
+
+      <!-- PAGINAÇÃO -->
+      <nav class="mt-4">
+        <ul id="pagination" class="pagination justify-content-center"></ul>
+      </nav>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3">
+      DigiDex &copy; 2025
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="digimonModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Detalhes do Digimon</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <img id="modalDigimonImage" src="" class="img-fluid mb-3" />
+            <h4 id="modalDigimonName"></h4>
+            <p id="modalDigimonLevel"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

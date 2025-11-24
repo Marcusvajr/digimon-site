@@ -1,0 +1,28 @@
+/* Evitar corte da paginação no mobile */
+@media (max-width: 576px) {
+  .pagination {
+    margin-top: 20px;
+    margin-bottom: 60px; /* espaço extra para garantir que não corte */
+    flex-wrap: wrap; /* deixa quebrar linha */
+  }
+
+  .pagination .page-item {
+    margin: 2px;
+  }
+
+  .pagination .page-link {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  /* Garante que nada esconda a paginação */
+  body,
+  html {
+    overflow-x: hidden;
+  }
+
+  /* Caso o container esteja limitando a altura */
+  #digimon-list {
+    padding-bottom: 80px !important;
+  }
+}
